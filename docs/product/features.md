@@ -16,6 +16,21 @@ Cada elemento indica una referencia de version cuando aplica.
 
 ---
 
+# Infraestructura tecnica
+
+- [x] Base del repositorio lista para desarrollo local
+- [x] Frontend React + Vite preparado
+- [x] Backend Node + Express preparado
+- [x] Endpoint tecnico `GET /api/v1/health`
+- [x] Lint disponible en frontend y backend
+- [x] Formato disponible en frontend y backend
+- [x] Husky configurado
+- [x] Cliente HTTP centralizado para el frontend
+- [x] Preparacion de Supabase desacoplada
+- [x] Contratos base para proveedores de IA intercambiables
+
+---
+
 # Autenticacion
 
 - [ ] Registro de usuario [MVP]

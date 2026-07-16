@@ -68,3 +68,113 @@ Cerrar las correcciones pendientes de documentacion sin cambiar la arquitectura 
 ### Incidencias pendientes
 
 - Revisar manualmente `docs/technical/api.md` y `docs/technical/database.md` para confirmar que no quedan referencias residuales a estados o campos antiguos fuera de los bloques actualizados.
+
+---
+
+## 2026-07-16 - Fase 0
+
+### Objetivo
+
+Preparar la base tecnica inicial del proyecto con frontend, backend y herramientas de desarrollo verificables.
+
+### Archivos creados
+
+- package.json
+- package-lock.json
+- .gitignore
+- .husky/pre-commit
+- frontend/.env.example
+- frontend/.prettierrc.json
+- frontend/.prettierignore
+- frontend/eslint.config.js
+- frontend/index.html
+- frontend/package.json
+- frontend/postcss.config.cjs
+- frontend/tailwind.config.cjs
+- frontend/vite.config.js
+- frontend/public/.gitkeep
+- frontend/src/App.jsx
+- frontend/src/app/queryClient.js
+- frontend/src/components/StatusCard.jsx
+- frontend/src/features/health/useBackendHealth.js
+- frontend/src/hooks/useTechnicalForm.js
+- frontend/src/layouts/AppLayout.jsx
+- frontend/src/pages/HomePage.jsx
+- frontend/src/routes/AppRouter.jsx
+- frontend/src/services/httpClient.js
+- frontend/src/stores/useAppStore.js
+- frontend/src/styles/index.css
+- frontend/src/utils/getApiBaseUrl.js
+- backend/.env.example
+- backend/.prettierrc.json
+- backend/.prettierignore
+- backend/eslint.config.js
+- backend/package.json
+- backend/src/app.js
+- backend/src/config/cors.js
+- backend/src/config/env.js
+- backend/src/controllers/health.controller.js
+- backend/src/middlewares/error-handler.js
+- backend/src/middlewares/not-found.js
+- backend/src/providers/ai/image-provider.js
+- backend/src/providers/ai/narrative-provider.js
+- backend/src/providers/auth/supabase-auth.js
+- backend/src/providers/database/supabase-client.js
+- backend/src/providers/storage/supabase-storage.js
+- backend/src/routes/health.routes.js
+- backend/src/routes/index.js
+- backend/src/schemas/health.schema.js
+- backend/src/server.js
+- backend/src/services/health.service.js
+- backend/src/utils/http-error.js
+- backend/tests/health.test.js
+
+### Archivos modificados
+
+- README.md
+- docs/product/features.md
+- frontend/package.json
+
+### Dependencias añadidas
+
+- Root: concurrently, husky
+- Frontend: react, react-dom, react-router-dom, @tanstack/react-query, zustand, react-hook-form, vite, tailwindcss, postcss, autoprefixer, eslint, prettier y soporte de lint/formato
+- Backend: express, cors, helmet, zod, dotenv, eslint, prettier y soporte de lint/formato
+
+### Decisiones tecnicas menores
+
+- Se eligio JavaScript para la fase inicial para mantener el arranque simple.
+- Se uso Vite con `configLoader: native` para evitar el fallo de bundling de la config en este entorno Windows.
+- Se preparo Supabase e IA como contratos desacoplados, sin conexion funcional.
+- Se mantuvo el flujo tecnico minimo con un endpoint de salud sin acceso a datos ni servicios externos.
+
+### Pruebas ejecutadas
+
+- `npm.cmd install`
+- `npm.cmd run lint`
+- `npm.cmd run format:check`
+- `npm.cmd run build`
+- `npm.cmd test --prefix backend`
+- Verificacion manual de `GET /api/v1/health`
+- Verificacion manual del frontend servido por Vite
+- Verificacion manual de la comunicacion frontend-backend mediante el cliente HTTP centralizado
+
+### Resultado
+
+- Frontend y backend arrancan.
+- El endpoint tecnico responde correctamente.
+- Lint, formato y build terminan correctamente.
+- La comunicacion base frontend-backend queda comprobada.
+
+### Limitaciones
+
+- No se implementaron funcionalidades de producto.
+- No se conecto Supabase de forma funcional.
+- No se integro ningun proveedor de IA.
+- No se añadió Docker.
+
+### Trabajo pendiente
+
+- Implementar funcionalidades de producto en fases posteriores.
+- Conectar Supabase y autenticacion cuando la fase lo requiera.
+- Integrar proveedores de IA cuando exista trabajo funcional de narracion e ilustracion.
