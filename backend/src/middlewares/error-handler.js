@@ -1,8 +1,17 @@
 export function errorHandler(error, _req, res, _next) {
-  const status = error.statusCode || error.status || 500;
-  const code = error.code || 'INTERNAL_ERROR';
-  const message =
-    status >= 500 ? 'Error interno del servidor' : error.message || 'Error';
+  const isValidationError =
+    error.name === 'ZodError' || error.code === 'VALIDATION_ERROR';
+  const status = isValidationError
+    ? 422
+    : error.statusCode || error.status || 500;
+  const code = isValidationError
+    ? 'VALIDATION_ERROR'
+    : error.code || 'INTERNAL_ERROR';
+  const message = isValidationError
+    ? 'Datos inválidos'
+    : status >= 500
+      ? 'Error interno del servidor'
+      : error.message || 'Error';
 
   return res.status(status).json({
     success: false,

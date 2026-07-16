@@ -186,6 +186,19 @@ GET /profile
 
 Devuelve el perfil del usuario autenticado.
 
+Respuesta de fase 1:
+
+{
+  "success": true,
+  "data": {
+    "id": "uuid",
+    "display_name": "Nombre",
+    "email": "usuario@email.com",
+    "email_verified": true,
+    "onboarding_completed": false
+  }
+}
+
 PATCH /profile
 
 Modifica Ãºnicamente campos editables.
@@ -992,6 +1005,14 @@ API pÃºblica para terceros.
 ImportaciÃ³n masiva de diarios.
 ColaboraciÃ³n entre usuarios.
 Modo offline completo.
+
+Fase 1 de autenticación y perfil
+
+- El frontend usa Supabase Auth para registro, inicio de sesión, recuperación y restablecimiento de contraseña.
+- El backend protege `GET /api/v1/profile` y `PATCH /api/v1/profile` con el token de Supabase.
+- `PATCH /api/v1/profile` solo acepta `display_name` en esta fase.
+- El correo se lee desde Supabase Auth y no se almacena duplicado en `profiles`.
+
 Principio final
 
 La API debe proteger primero la entrada original.

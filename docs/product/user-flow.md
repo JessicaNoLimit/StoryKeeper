@@ -6,6 +6,20 @@ Definir los recorridos principales del usuario dentro de la aplicacion.
 
 ---
 
+## Fase 1
+
+Landing
+-> Registro o inicio de sesion
+-> Verificacion de correo si Supabase la requiere
+-> Acceso a zona privada
+-> Consultar perfil basico
+-> Editar nombre
+-> Cerrar sesion
+
+En esta fase no se implementa onboarding narrativo, personaje ni avatar.
+
+---
+
 ## 1. Primera visita
 
 Landing

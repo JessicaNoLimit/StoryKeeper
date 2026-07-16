@@ -441,6 +441,54 @@ Evitar duplicados y colisiones entre cuentas.
 - La primera peticion valida fija el resultado para esa Idempotency-Key.
 - Repetir la misma clave con otro cuerpo devuelve conflicto.
 - La clave no colisiona entre usuarios distintos.
+
+---
+
+## 2026-07-16
+
+### El perfil se crea automaticamente desde `auth.users`.
+
+#### Motivo
+
+La cuenta no debe depender del frontend para quedar consistente.
+
+#### Consecuencias
+
+- Un trigger crea el perfil al registrarse el usuario.
+- El backend puede reconstruir el perfil basico si falta de forma excepcional.
+- `profiles` permanece alineada con Supabase Auth.
+
+---
+
+## 2026-07-16
+
+### El frontend usa almacenamiento de sesion controlado por `Recordarme`.
+
+#### Motivo
+
+La persistencia debe tener un efecto real en la duracion de la sesion.
+
+#### Consecuencias
+
+- Con `Recordarme` activo, la sesion persiste en almacenamiento persistente.
+- Sin `Recordarme`, la sesion queda limitada a la sesion del navegador.
+- El cliente oficial de Supabase sigue gestionando tokens y renovacion.
+
+---
+
+## 2026-07-16
+
+### Las rutas privadas se protegen antes de mostrar contenido sensible.
+
+#### Motivo
+
+Evitar parpadeos de UI y accesos indebidos mientras se valida la sesion.
+
+#### Consecuencias
+
+- La app espera el estado real de autenticacion antes de renderizar zonas privadas.
+- Los usuarios autenticados saltan a la zona privada cuando corresponde.
+- Los usuarios sin sesion vuelven a login.
 # Regla final
 
 Si una decisiÃ³n cambia el comportamiento del producto, deberÃ¡ registrarse en este documento antes de implementarse.

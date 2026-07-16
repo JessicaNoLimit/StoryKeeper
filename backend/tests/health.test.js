@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 
 process.env.NODE_ENV = process.env.NODE_ENV || 'test';
-process.env.PORT = process.env.PORT || '0';
+process.env.PORT = process.env.PORT || '3001';
 process.env.FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
+process.env.SUPABASE_URL =
+  process.env.SUPABASE_URL || 'https://example.supabase.co';
+process.env.SUPABASE_ANON_KEY =
+  process.env.SUPABASE_ANON_KEY || 'test-anon-key';
 
 const { createApp } = await import('../src/app.js');
 
