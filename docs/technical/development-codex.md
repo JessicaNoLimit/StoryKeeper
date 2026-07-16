@@ -6,6 +6,106 @@ Registro tecnico compacto de los cambios documentales relevantes.
 
 ---
 
+## 2026-07-16 - Fase 1
+
+### Objetivo
+
+Implementar autenticacion y perfil basico con Supabase Auth, rutas privadas y la base de perfiles automatica.
+
+### Archivos modificados
+
+- README.md
+- backend/.env.example
+- backend/package-lock.json
+- backend/package.json
+- backend/src/app.js
+- backend/src/config/env.js
+- backend/src/controllers/profile.controller.js
+- backend/src/middlewares/auth.js
+- backend/src/middlewares/error-handler.js
+- backend/src/providers/auth/supabase-auth.js
+- backend/src/providers/database/supabase-client.js
+- backend/src/routes/index.js
+- backend/src/routes/profile.routes.js
+- backend/src/schemas/profile.schema.js
+- backend/src/services/profile.service.js
+- backend/tests/health.test.js
+- backend/tests/profile.test.js
+- database/migrations/0001_profiles.sql
+- docs/product/decisions.md
+- docs/product/features.md
+- docs/technical/api.md
+- docs/technical/database.md
+- frontend/.env.example
+- frontend/package-lock.json
+- frontend/package.json
+- frontend/src/App.jsx
+- frontend/src/app/queryClient.js
+- frontend/src/components/LoadingScreen.jsx
+- frontend/src/components/forms/FormCheckbox.jsx
+- frontend/src/components/forms/FormField.jsx
+- frontend/src/contexts/AuthContext.jsx
+- frontend/src/features/health/useBackendHealth.js
+- frontend/src/features/profile/useProfileQuery.js
+- frontend/src/hooks/useTechnicalForm.js
+- frontend/src/layouts/AppLayout.jsx
+- frontend/src/main.jsx
+- frontend/src/pages/ForgotPasswordPage.jsx
+- frontend/src/pages/HomePage.jsx
+- frontend/src/pages/LandingPage.jsx
+- frontend/src/pages/LoginPage.jsx
+- frontend/src/pages/ProfilePage.jsx
+- frontend/src/pages/RegisterPage.jsx
+- frontend/src/pages/ResetPasswordPage.jsx
+- frontend/src/routes/AppRouter.jsx
+- frontend/src/routes/ProtectedRoute.jsx
+- frontend/src/routes/PublicRoute.jsx
+- frontend/src/services/httpClient.js
+- frontend/src/services/supabaseClient.js
+- frontend/src/utils/auth-errors.js
+- frontend/src/utils/client-meta.js
+- frontend/src/utils/getApiBaseUrl.js
+
+### Correcciones aplicadas
+
+- Se conecto Supabase Auth en el frontend con cliente publico y almacenamiento persistente controlado por la opcion `Recordarme`.
+- Se añadio validacion y lectura segura del perfil basico desde backend.
+- Se implementaron rutas publicas y privadas con carga controlada.
+- Se creo la tabla `profiles` con trigger automatico, RLS y politica de acceso propio.
+- Se alinearon las variables de entorno necesarias para frontend y backend.
+
+### Decisiones documentadas
+
+- Supabase Auth gestiona registro, login, recuperacion y persistencia de sesion.
+- El backend valida el token de Supabase en rutas privadas.
+- El perfil se crea automaticamente desde `auth.users`.
+- El nombre editable en esta fase es solo `display_name`.
+
+### Pruebas realizadas
+
+- `npm.cmd run lint`
+- `npm.cmd test --prefix backend`
+- `npm.cmd run build`
+- `npm.cmd run format`
+- `npm.cmd run format:check`
+
+### Resultado
+
+- El backend protege `/api/v1/profile` con autenticacion.
+- El frontend compila con las rutas y formularios de auth.
+- La migracion de `profiles` queda preparada para Supabase.
+
+### Limitaciones
+
+- No se pudo validar contra un proyecto Supabase real en esta sesion.
+- La verificacion real de correo depende de la configuracion del proyecto Supabase.
+
+### Trabajo pendiente
+
+- Ejecutar la migracion en Supabase.
+- Configurar `Site URL` y `Redirect URLs`.
+- Probar el flujo completo con credenciales reales de Supabase.
+
 ## 2026-07-16
 
 ### Objetivo

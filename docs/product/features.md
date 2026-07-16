@@ -33,24 +33,31 @@ Cada elemento indica una referencia de version cuando aplica.
 
 # Autenticacion
 
-- [ ] Registro de usuario [MVP]
-- [ ] Inicio de sesion [MVP]
-- [ ] Recuperacion de contrasena [MVP]
-- [ ] Cierre de sesion [MVP]
+- [x] Registro de usuario [MVP]
+- [x] Inicio de sesion [MVP]
+- [x] Recuperacion de contrasena [MVP]
+- [x] Cierre de sesion [MVP]
 - [ ] Verificacion de correo electronico [MVP]
-- [ ] Recordarme [MVP]
+- [x] Recordarme [MVP]
 - [ ] Eliminacion de cuenta [MVP]
 
 ---
 
 # Perfil
 
-- [ ] Editar perfil [MVP]
+- [x] Perfil basico [MVP]
+- [x] Editar perfil [MVP]
 - [ ] Configurar personaje anual [MVP]
 - [ ] Personalizar avatar [MVP]
 - [ ] Reiniciar memoria narrativa [MVP]
 - [ ] Configuracion de privacidad [MVP]
 - [ ] Configuracion de notificaciones [MVP]
+
+---
+
+# Rutas
+
+- [x] Rutas privadas [MVP]
 
 ---
 

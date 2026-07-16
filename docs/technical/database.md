@@ -87,7 +87,6 @@ Campos:
 
 id
 display_name
-birth_date
 timezone
 locale
 onboarding_completed
@@ -98,15 +97,22 @@ Reglas:
 
 id coincide con el usuario de Supabase Auth.
 Cada usuario tiene un único perfil.
-display_name será el nombre utilizado para el protagonista.
-timezone es obligatoria.
-locale define idioma y formatos regionales.
-birth_date será opcional salvo necesidad legal.
+display_name es el nombre mostrado en el perfil básico.
+timezone se inicializa con el valor enviado por el cliente o con un valor razonable por defecto.
+locale se inicializa con el valor enviado por el cliente o con `es-ES`.
+onboarding_completed permanece en `false` durante esta fase.
 El perfil nunca será público por defecto.
 
 Restricciones:
 
 PRIMARY KEY (id)
+
+Creación automática:
+
+- Trigger sobre `auth.users`.
+- Inserción idempotente sobre `profiles`.
+- RLS activa para lectura y modificación del propio perfil.
+- El backend no confía en `user_id` enviado por el frontend.
 user_preferences
 
 Configuración general del usuario.

@@ -25,6 +25,8 @@ Crear `frontend/.env` a partir de `frontend/.env.example`.
 Variables:
 
 - `VITE_API_URL`
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
 
 ### Backend
 
@@ -39,7 +41,19 @@ Variables:
 - `SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
 
-Supabase queda preparado pero no conectado de forma funcional en esta fase.
+Supabase Auth y el perfil básico quedan conectados en esta fase.
+
+## Fase 1
+
+La primera fase cubre:
+
+- registro;
+- inicio de sesión;
+- recuperación y restablecimiento de contraseña;
+- persistencia de sesión con Supabase Auth;
+- cierre de sesión;
+- rutas privadas;
+- perfil básico con nombre y correo.
 
 ## Ejecutar frontend
 
