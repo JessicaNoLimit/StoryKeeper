@@ -6,6 +6,51 @@ Registro tecnico compacto de los cambios documentales relevantes.
 
 ---
 
+## 2026-07-17
+
+### Objetivo
+
+Sustituir la pantalla temporal de registro por un formulario funcional reutilizando la capa existente de autenticación, validación y estilos del frontend.
+
+### Archivos modificados
+
+- frontend/src/pages/RegisterPage.jsx
+- frontend/src/pages/ProfilePage.jsx
+- docs/technical/development-codex.md
+
+### Correcciones aplicadas
+
+- Se implemento el formulario real de registro con nombre, correo, contrasena y confirmacion de contrasena.
+- Se reutilizo `useAuth().signUp` para registrar la cuenta sin acceder directamente a Supabase desde la pagina.
+- Se mantuvo la validacion con React Hook Form y validaciones inline ya coherentes con el resto de la app.
+- Se mostro un mensaje de confirmacion cuando Supabase exige verificacion de correo.
+- Se añadio una confirmacion visual en perfil cuando el registro inicia sesion automaticamente.
+
+### Decisiones documentadas
+
+- El nombre del usuario se envía en los metadatos de autenticacion y en la informacion del perfil, siguiendo la implementacion existente.
+- Si el registro activa sesion de forma inmediata, la navegacion lleva a `/app/profile`.
+
+### Pruebas realizadas
+
+- Pendiente de ejecutar `npm.cmd run format`
+- Pendiente de ejecutar `npm.cmd run lint`
+- Pendiente de ejecutar `npm.cmd run build`
+
+### Resultado
+
+- Registro funcional conectado a la capa actual de autenticacion.
+
+### Limitaciones
+
+- No se valido el flujo contra un proyecto Supabase real en esta sesion.
+
+### Trabajo pendiente
+
+- Confirmar el comportamiento final con el backend y el proyecto Supabase configurado.
+
+---
+
 ## 2026-07-16 - Fase 1
 
 ### Objetivo

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { useProfileQuery } from '../features/profile/useProfileQuery.js';
@@ -10,6 +10,7 @@ import { getFriendlyAuthError } from '../utils/auth-errors.js';
 
 export function ProfilePage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const queryClient = useQueryClient();
   const {
     profile: authProfile,
@@ -24,6 +25,7 @@ export function ProfilePage() {
   const [submitMessage, setSubmitMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const profile = profileQuery.data || authProfile;
+  const registrationSuccessMessage = location.state?.registrationSuccess;
 
   const {
     register,
@@ -83,6 +85,15 @@ export function ProfilePage() {
 
   return (
     <section className="mx-auto w-full max-w-3xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
+      {registrationSuccessMessage ? (
+        <div
+          className="rounded-3xl border border-emerald-500/25 bg-emerald-500/10 px-5 py-4 text-sm leading-6 text-emerald-100 shadow-2xl shadow-slate-950/25"
+          role="status"
+        >
+          {registrationSuccessMessage}
+        </div>
+      ) : null}
+
       <div className="rounded-3xl border border-slate-800 bg-slate-950/75 p-6 shadow-2xl shadow-slate-950/40 sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-3">
