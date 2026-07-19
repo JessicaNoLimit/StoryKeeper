@@ -7,9 +7,16 @@ import { profileService } from '../services/profile.service.js';
 function parseOrThrow(schema, payload) {
   const parsed = schema.safeParse(payload);
   if (!parsed.success) {
-    const error = new Error('Datos inválidos');
+    const error = new Error('Datos invalidos');
     error.statusCode = 422;
     error.code = 'VALIDATION_ERROR';
+    if (process.env.NODE_ENV !== 'production') {
+      error.details = parsed.error.issues.map(({ code, path, message }) => ({
+        code,
+        path,
+        message,
+      }));
+    }
     throw error;
   }
 
@@ -42,7 +49,7 @@ export function createProfileController({ service = profileService } = {}) {
         const data = await service.updateProfile({
           user: req.auth.user,
           accessToken: req.auth.accessToken,
-          displayName: body.display_name,
+          profileData: body,
         });
 
         return res.json(

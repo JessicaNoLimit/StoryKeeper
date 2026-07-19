@@ -17,7 +17,7 @@ export function PublicRoute() {
 
   if (isAuthenticated) {
     const fromPath = location.state?.from?.pathname;
-    const redirectTo = fromPath?.startsWith('/app') ? fromPath : '/app/profile';
+    const redirectTo = fromPath?.startsWith('/app') ? fromPath : '/app/journal';
     return <Navigate to={redirectTo} replace />;
   }
 

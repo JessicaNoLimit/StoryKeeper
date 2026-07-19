@@ -44,10 +44,10 @@ export function RegisterPage() {
       });
 
       if (result.session) {
-        navigate('/app/profile', {
+        navigate('/app/journal', {
           replace: true,
           state: {
-            registrationSuccess:
+            flashMessage:
               'Tu cuenta se ha creado correctamente. Ya puedes empezar a escribir.',
           },
         });
@@ -79,7 +79,7 @@ export function RegisterPage() {
   }
 
   if (isAuthenticated) {
-    return <Navigate to="/app/profile" replace />;
+    return <Navigate to="/app/journal" replace />;
   }
 
   return (

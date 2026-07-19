@@ -124,3 +124,12 @@ npm run prepare
 ## Docker
 
 Docker no se ha añadido en esta fase.
+## IA narrativa
+
+La fase 4 usa `backend/src/prompts/narrative.js` para construir el prompt y un proveedor narrativo intercambiable.
+
+- `NARRATIVE_PROVIDER=groq` usa Groq de forma real.
+- `NARRATIVE_PROVIDER=local` queda disponible solo para tests u offline de forma explicita.
+- Las escenas generadas se guardan en `narrative_scenes`.
+- Las escenas `completed` existentes no se regeneran automaticamente.
+- Las entradas originales del diario no se sobrescriben.

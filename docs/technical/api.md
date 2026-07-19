@@ -186,13 +186,26 @@ GET /profile
 
 Devuelve el perfil del usuario autenticado.
 
-Respuesta de fase 1:
+Respuesta de fase 2:
 
 {
   "success": true,
   "data": {
     "id": "uuid",
     "display_name": "Nombre",
+    "real_name": "Nombre real",
+    "protagonist_name": "Nombre narrativo",
+    "protagonist_description": "Descripción breve",
+    "birth_date": "1992-05-12",
+    "timezone": "Europe/Madrid",
+    "locale": "es-ES",
+    "narrative_tone": "calido",
+    "symbolic_fantasy_level": "sutil",
+    "skin_tone": "clara",
+    "hair_style": "media_melena",
+    "hair_color": "castano",
+    "eye_color": "marron",
+    "clothing_style": "casual",
     "email": "usuario@email.com",
     "email_verified": true,
     "onboarding_completed": false
@@ -201,34 +214,43 @@ Respuesta de fase 1:
 
 PATCH /profile
 
-Modifica Ãºnicamente campos editables.
+Modifica únicamente el perfil del usuario autenticado.
 
 Entrada posible:
 
 {
   "display_name": "Nombre",
+  "real_name": "Nombre real",
+  "protagonist_name": "Nombre narrativo",
+  "protagonist_description": "Descripción breve",
+  "birth_date": "1992-05-12",
   "timezone": "Europe/Madrid",
-  "locale": "es-ES"
+  "locale": "es-ES",
+  "narrative_tone": "calido",
+  "symbolic_fantasy_level": "sutil",
+  "skin_tone": "clara",
+  "hair_style": "media_melena",
+  "hair_color": "castano",
+  "eye_color": "marron",
+  "clothing_style": "casual"
 }
 
-No modifica entradas ni contenido histÃ³rico.
+No modifica entradas ni contenido histórico.
+No utiliza IA.
+No permite modificar perfiles ajenos.
+Rechaza campos desconocidos o manipulados.
+Las preferencias de esta fase se guardan junto al perfil para mantener una única fuente de verdad.
 
 GET /profile/preferences
 
-Devuelve las preferencias.
+Reservado para una fase posterior.
 
 PATCH /profile/preferences
 
-Actualiza preferencias.
+Reservado para una fase posterior.
 
-Entrada posible:
+---
 
-{
-  "daily_reminder_enabled": true,
-  "daily_reminder_time": "21:00",
-  "notifications_enabled": true,
-  "reduced_motion": false
-}
 Onboarding
 GET /onboarding
 
@@ -382,147 +404,201 @@ Respuesta:
 Entradas del diario
 POST /entries
 
-Guarda una entrada e inicia su generaciÃ³n.
+Guarda una entrada privada.
 
 Entrada:
 
 {
-  "original_text": "Hoy fui a la playa con mi madre y Joker.",
-  "emotions": [
-    {
-      "code": "happy",
-      "intensity": 4
-    },
-    {
-      "code": "calm",
-      "intensity": 3
-    }
-  ]
+  "title": "Un comienzo tranquilo",
+  "content": "Hoy he vuelto a escribir con calma.",
+  "entry_date": "2026-07-18"
 }
 
-Flujo:
+Reglas:
 
-Validar sesiÃ³n.
-Determinar fecha usando la zona horaria del usuario.
-Validar lÃ­mite diario del plan.
-Guardar entrada original.
-Crear escena con estado pending.
-Crear trabajo de generaciÃ³n.
-Iniciar generaciÃ³n narrativa.
-Responder sin arriesgar la persistencia de la entrada.
+Validar sesión.
+Obtener siempre el usuario desde el token.
+Guardar la entrada asociada al usuario autenticado.
+title es opcional.
+content es obligatorio.
+entry_date es la fecha lógica de la entrada.
+No se confía en `user_id` enviado por el frontend.
+La fase 3 no usa IA.
 
 Respuesta:
 
 {
   "success": true,
   "data": {
-    "entry_id": "uuid",
-    "scene_id": "uuid",
-    "story_status": "processing",
-    "image_status": "pending"
+    "id": "uuid",
+    "user_id": "uuid",
+    "title": "Un comienzo tranquilo",
+    "content": "Hoy he vuelto a escribir con calma.",
+    "entry_date": "2026-07-18",
+    "created_at": "2026-07-18T08:15:00Z",
+    "updated_at": "2026-07-18T08:15:00Z",
+    "narrative_status": "completed",
+    "narrative_error_code": null
   }
 }
 
-Puede responder con 201 o 202 segÃºn el procesamiento.
+Cuando la narrativa se inicia al guardar la entrada, la respuesta puede incluir:
 
-Reglas:
+- `narrative_status`: `pending`, `processing`, `completed` o `failed`.
+- `narrative_error_code`: codigo tecnico resumido cuando la generacion falla.
 
-El texto se guarda antes de llamar a la IA.
-El plan Free permite un mÃ¡ximo de tres entradas diarias.
-La entrada no puede editarse.
-La intensidad emocional solo admite enteros entre 1 y 5.
-Una peticion repetida no debe crear duplicados si utiliza clave de idempotencia.
-La primera peticion valida asocia el resultado a Idempotency-Key.
-Repetir la misma clave con el mismo cuerpo devuelve el resultado original.
-No crea una segunda entrada.
-Repetir la misma clave con un cuerpo diferente devuelve 409 Conflict y `IDEMPOTENCY_KEY_REUSED`.
-La clave pertenece al usuario autenticado.
-Una clave utilizada por otro usuario no produce colisiones entre cuentas.
-
-Cabecera recomendada:
-
-Idempotency-Key: <uuid>
 GET /entries
 
-Devuelve entradas privadas del usuario.
+Devuelve las entradas privadas del usuario autenticado.
 
 Filtros:
 
 date
-year
-month
-book_id
-story_status
+start_date
+end_date
 page
 limit
 
-El texto original solo aparece en respuestas autenticadas del propietario.
+Reglas:
 
-GET /entries/:entry_id
-
-Devuelve:
-
-Entrada original.
-Emociones.
-Fecha y hora.
-Escena asociada.
-Estado de narraciÃ³n.
-Estado de ilustraciÃ³n.
-DELETE /entries/:entry_id
-
-Arranca una pÃ¡gina del diario.
-
-Acciones:
-
-Eliminar o invalidar la entrada.
-Eliminar escena.
-Eliminar ilustraciÃ³n.
-Revocar contenido compartido relacionado.
-Eliminar acontecimientos derivados.
-Impedir su uso en futuras memorias y recaps.
-
-La operaciÃ³n debe ser transaccional.
+El orden por defecto es cronologico inverso.
+Si se usa `date`, devuelve solo las entradas de ese dia.
+Si se usa rango, filtra entre `start_date` y `end_date`.
+La respuesta incluye paginacion.
 
 Respuesta:
 
-204 No Content
-Historias del dÃ­a
-GET /daily-stories/:date
+{
+  "success": true,
+  "data": [
+    {
+      "id": "uuid",
+      "user_id": "uuid",
+      "title": "Un comienzo tranquilo",
+      "content": "Hoy he vuelto a escribir con calma.",
+      "entry_date": "2026-07-18",
+      "created_at": "2026-07-18T08:15:00Z",
+      "updated_at": "2026-07-18T08:15:00Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 1,
+    "total_pages": 1
+  }
+}
 
-Devuelve las escenas de una fecha en orden cronolÃ³gico.
+GET /entries/:entry_id
 
-La historia del dÃ­a se interpreta como la agrupaciÃ³n cronolÃ³gica de esas escenas, no como una narraciÃ³n adicional.
+Devuelve una entrada privada concreta.
 
-Ejemplo:
+Reglas:
 
-GET /daily-stories/2026-07-15
+La entrada debe pertenecer al usuario autenticado.
+Conocer el UUID no concede acceso.
+
+GET /entries/:entry_id/narrative
+
+Devuelve la escena narrativa asociada a una entrada.
 
 Respuesta:
 
 {
   "success": true,
   "data": {
-    "date": "2026-07-15",
-    "entries_count": 3,
-    "scenes": []
+    "id": "uuid",
+    "user_id": "uuid",
+    "journal_entry_id": "uuid",
+    "title": "Titulo narrativo",
+    "content": "Narracion completa",
+    "generation_status": "completed",
+    "provider": "local",
+    "model": "local-narrative-v1",
+    "prompt_version": "narrative-v1",
+    "generation_attempts": 1,
+    "last_error_code": null,
+    "generation_started_at": "2026-07-18T08:15:00Z",
+    "generated_at": "2026-07-18T08:15:02Z",
+    "created_at": "2026-07-18T08:15:00Z",
+    "updated_at": "2026-07-18T08:15:02Z"
+  }
+}
+
+Si aun no existe escena, `data` puede ser `null`.
+
+POST /entries/:entry_id/narrative/generate
+
+Genera o reintenta la escena narrativa de una entrada.
+
+Reglas:
+
+- Requiere autenticacion.
+- Verifica que la entrada pertenece al usuario autenticado.
+- No modifica `journal_entries`.
+- Si ya existe una escena `completed`, la devuelve sin volver a llamar al proveedor.
+- Si la generacion falla, la entrada original permanece guardada y la escena queda en `failed`.
+- Los reintentos operan sobre la escena existente.
+
+Respuesta:
+
+{
+  "success": true,
+  "data": {
+    "generation_status": "completed"
+  }
+}
+
+DELETE /entries/:entry_id
+
+Elimina una entrada privada.
+
+Reglas:
+
+La eliminacion es irreversible desde la aplicacion.
+No elimina otras entradas del mismo dia.
+La historia del dia y la biblioteca se actualizan al invalidar sus consultas.
+
+Respuesta:
+
+204 No Content
+
+Historias del dia
+GET /daily-stories/:date
+
+Devuelve las entradas de una fecha en orden cronologico.
+
+La historia del dia se interpreta como la agrupacion cronologica de esas entradas, no como una narracion adicional.
+Las escenas narrativas asociadas se consultan por separado mediante `GET /entries/:entry_id/narrative`.
+
+Ejemplo:
+
+GET /daily-stories/2026-07-18
+
+Respuesta:
+
+{
+  "success": true,
+  "data": {
+    "date": "2026-07-18",
+    "entries_count": 2,
+    "entries": []
   }
 }
 
 Reglas:
 
 No genera un texto adicional.
-Agrupa las escenas del dÃ­a.
-Cada escena conserva su hora y contenido.
+Agrupa las entradas del dia.
+Cada entrada conserva su hora y contenido.
 GET /daily-stories
 
-Devuelve los dÃ­as con actividad.
+Devuelve los dias con actividad.
 
 Filtros:
 
 year
 month
-page
-limit
 
 Pensado para calendario y biblioteca.
 
@@ -1006,11 +1082,11 @@ ImportaciÃ³n masiva de diarios.
 ColaboraciÃ³n entre usuarios.
 Modo offline completo.
 
-Fase 1 de autenticación y perfil
+Fase 2 de autenticación y perfil
 
 - El frontend usa Supabase Auth para registro, inicio de sesión, recuperación y restablecimiento de contraseña.
 - El backend protege `GET /api/v1/profile` y `PATCH /api/v1/profile` con el token de Supabase.
-- `PATCH /api/v1/profile` solo acepta `display_name` en esta fase.
+- `PATCH /api/v1/profile` actualiza el perfil completo del protagonista en esta fase.
 - El correo se lee desde Supabase Auth y no se almacena duplicado en `profiles`.
 
 Principio final

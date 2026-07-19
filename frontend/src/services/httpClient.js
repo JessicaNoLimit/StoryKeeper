@@ -27,6 +27,21 @@ async function parseResponse(response) {
   }
 }
 
+function buildQueryString(params = {}) {
+  const searchParams = new URLSearchParams();
+
+  Object.entries(params).forEach(([key, value]) => {
+    if (value === undefined || value === null || value === '') {
+      return;
+    }
+
+    searchParams.set(key, String(value));
+  });
+
+  const queryString = searchParams.toString();
+  return queryString ? `?${queryString}` : '';
+}
+
 async function request(path, options = {}) {
   const headers = {
     'Content-Type': 'application/json',
@@ -85,12 +100,85 @@ export function getProfile() {
   );
 }
 
-export function updateProfile(displayName) {
+export function updateProfile(profileData) {
+  const body =
+    typeof profileData === 'string'
+      ? {
+          display_name: profileData,
+        }
+      : profileData;
+
   return request('/api/v1/profile', {
     method: 'PATCH',
     auth: true,
-    body: JSON.stringify({
-      display_name: displayName,
-    }),
+    body: JSON.stringify(body),
+  }).then((payload) => payload?.data ?? null);
+}
+
+export function getJournalEntries(filters = {}) {
+  return request(`/api/v1/entries${buildQueryString(filters)}`, {
+    auth: true,
+  }).then((payload) => ({
+    entries: payload?.data ?? [],
+    pagination: payload?.pagination ?? {
+      page: 1,
+      limit: 20,
+      total: 0,
+      total_pages: 1,
+    },
+  }));
+}
+
+export function getJournalEntry(entryId) {
+  return request(`/api/v1/entries/${entryId}`, {
+    auth: true,
+  }).then((payload) => payload?.data ?? null);
+}
+
+export function createJournalEntry(entryData) {
+  return request('/api/v1/entries', {
+    method: 'POST',
+    auth: true,
+    body: JSON.stringify(entryData),
+  }).then((payload) => payload?.data ?? null);
+}
+
+export function getJournalNarrative(entryId) {
+  return request(`/api/v1/entries/${entryId}/narrative`, {
+    auth: true,
+  }).then((payload) => payload?.data ?? null);
+}
+
+export function generateJournalNarrative(entryId) {
+  return request(`/api/v1/entries/${entryId}/narrative/generate`, {
+    method: 'POST',
+    auth: true,
+  }).then((payload) => payload?.data ?? null);
+}
+
+export function updateJournalEntry(entryId, entryData) {
+  return request(`/api/v1/entries/${entryId}`, {
+    method: 'PATCH',
+    auth: true,
+    body: JSON.stringify(entryData),
+  }).then((payload) => payload?.data ?? null);
+}
+
+export function deleteJournalEntry(entryId) {
+  return request(`/api/v1/entries/${entryId}`, {
+    method: 'DELETE',
+    auth: true,
+  }).then(() => null);
+}
+
+export function getDailyStory(date) {
+  return request(`/api/v1/daily-stories/${date}`, {
+    auth: true,
+  }).then((payload) => payload?.data ?? null);
+}
+
+export function getJournalCalendarDays(filters = {}) {
+  return request(`/api/v1/daily-stories${buildQueryString(filters)}`, {
+    auth: true,
   }).then((payload) => payload?.data ?? null);
 }

@@ -87,8 +87,19 @@ Campos:
 
 id
 display_name
+real_name
+protagonist_name
+protagonist_description
+birth_date
 timezone
 locale
+narrative_tone
+symbolic_fantasy_level
+skin_tone
+hair_style
+hair_color
+eye_color
+clothing_style
 onboarding_completed
 created_at
 updated_at
@@ -98,8 +109,13 @@ Reglas:
 id coincide con el usuario de Supabase Auth.
 Cada usuario tiene un único perfil.
 display_name es el nombre mostrado en el perfil básico.
+real_name guarda el nombre personal del protagonista.
+protagonist_name guarda el nombre narrativo o público.
+protagonist_description es opcional y breve.
+birth_date es opcional y se almacena como `date`.
 timezone se inicializa con el valor enviado por el cliente o con un valor razonable por defecto.
 locale se inicializa con el valor enviado por el cliente o con `es-ES`.
+Las preferencias básicas de narrativa y avatar se concentran en `profiles` en esta fase.
 onboarding_completed permanece en `false` durante esta fase.
 El perfil nunca será público por defecto.
 
@@ -113,6 +129,57 @@ Creación automática:
 - Inserción idempotente sobre `profiles`.
 - RLS activa para lectura y modificación del propio perfil.
 - El backend no confía en `user_id` enviado por el frontend.
+En esta fase no se introduce una tabla separada para preferencias básicas; la fuente de verdad del protagonista permanece en `profiles`.
+
+---
+
+# Diario CRUD de fase 3
+
+journal_entries
+
+Almacena las entradas privadas de la fase 3.
+
+Campos:
+
+id
+user_id
+title
+content
+entry_date
+created_at
+updated_at
+
+Reglas:
+
+Cada entrada pertenece al usuario autenticado.
+title es opcional y puede ser nulo.
+content es obligatorio.
+entry_date representa la fecha logica de la entrada.
+created_at guarda el momento tecnico de creacion.
+updated_at se actualiza en cada edicion.
+Varias entradas pueden compartir la misma fecha.
+La historia del dia se obtiene agrupando cronologicamente estas entradas.
+La fase 3 no utiliza IA ni genera escenas.
+
+Restricciones:
+
+PRIMARY KEY (id)
+CHECK (char_length(trim(content)) > 0)
+CHECK (char_length(trim(content)) <= 12000)
+CHECK (title is null or char_length(trim(title)) between 1 and 120)
+
+Indices recomendados:
+
+(user_id, entry_date desc, created_at desc)
+(user_id, created_at desc)
+(user_id, updated_at desc)
+
+Seguridad:
+
+RLS activa.
+Politicas para leer, crear, editar y eliminar solo las propias entradas.
+El backend nunca confia en un `user_id` enviado por el frontend.
+
 user_preferences
 
 Configuración general del usuario.
@@ -137,6 +204,66 @@ Las preferencias visuales no alteran contenido ya generado.
 Restricciones:
 
 UNIQUE (user_id)
+
+# Escenas narrativas de fase 4
+narrative_scenes
+
+Almacena la escena narrativa generada para una entrada del diario.
+
+Campos:
+
+id
+user_id
+journal_entry_id
+title
+content
+generation_status
+provider
+model
+prompt_version
+generation_attempts
+last_error_code
+generation_started_at
+generated_at
+created_at
+updated_at
+
+Estados de generation_status:
+
+pending
+processing
+completed
+failed
+
+Reglas:
+
+Cada entrada del diario puede tener como maximo una escena narrativa activa.
+La escena se genera a partir de la entrada original, pero no la sobrescribe.
+La entrada original permanece intacta.
+title y content pueden ser nulos mientras la escena esta pendiente o fallida.
+Una escena completada no debe regenerarse automaticamente.
+Los reintentos tecnicos solo actuan sobre escenas pendientes o fallidas.
+provider y model permiten trazabilidad sin acoplar la aplicacion a un proveedor concreto.
+prompt_version permite versionar el prompt del backend.
+
+Restricciones:
+
+PRIMARY KEY (id)
+UNIQUE (journal_entry_id)
+CHECK (generation_status in ('pending', 'processing', 'completed', 'failed'))
+CHECK (generation_attempts >= 0)
+
+Indices recomendados:
+
+(journal_entry_id)
+(user_id, created_at desc)
+(user_id, generation_status, updated_at desc)
+
+Seguridad:
+
+RLS activa.
+Politicas para leer, crear, editar y eliminar solo las propias escenas.
+El backend nunca confia en un `user_id` enviado por el frontend.
 
 # Libros anuales
 books

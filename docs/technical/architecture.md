@@ -452,3 +452,13 @@ Debe ser sencilla para el equipo, segura para el usuario y preparada para evoluc
 
 La optimizaciÃ³n nunca podrÃ¡ modificar el comportamiento definido del producto.
 
+# IA narrativa actual
+
+La fase 4 usa un proveedor narrativo explicito:
+
+- `NARRATIVE_PROVIDER=groq` usa Groq de forma real.
+- `NARRATIVE_PROVIDER=local` solo se activa de forma explicita para tests u offline.
+- El prompt central sigue en `backend/src/prompts/narrative.js`.
+- Las escenas narrativas se guardan en `narrative_scenes`.
+- Las escenas `completed` existentes no se regeneran automaticamente.
+- El sistema conserva compatibilidad con el proveedor OpenAI-compatible para escenarios heredados, pero no lo usa por defecto.

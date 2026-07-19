@@ -20,6 +20,22 @@ En esta fase no se implementa onboarding narrativo, personaje ni avatar.
 
 ---
 
+## Fase 2
+
+Landing
+-> Registro o inicio de sesion
+-> Verificacion de correo si Supabase la requiere
+-> Acceso a zona privada
+-> Abrir el perfil completo del protagonista
+-> Completar identidad, avatar y preferencias basicas
+-> Guardar cambios
+-> Consultar perfil basico y completo
+-> Cerrar sesion
+
+En esta fase el perfil del protagonista vive en `/app/profile` y no utiliza IA.
+
+---
+
 ## 1. Primera visita
 
 Landing
@@ -44,7 +60,49 @@ El personaje seleccionado queda asociado al libro del año actual.
 
 ---
 
-## 3. Inicio de sesion
+## 3. Fase 3 - Diario CRUD
+
+Acceso a zona privada
+-> Abrir diario
+-> Ver biblioteca
+-> Crear entrada
+-> Consultar entrada
+-> Editar entrada
+-> Eliminar entrada
+-> Abrir calendario
+-> Seleccionar dia
+-> Abrir historia del dia
+
+En esta fase:
+
+- no existe IA;
+- la historia del dia solo agrupa entradas de una fecha;
+- varias entradas pueden compartir el mismo dia;
+- el usuario puede volver a cualquier entrada desde la biblioteca o el calendario.
+
+---
+
+## 4. Fase 4 - Diario con IA narrativa
+
+Acceso a zona privada
+-> Abrir diario
+-> Crear una entrada
+-> Guardar el diario original sin modificarlo
+-> Iniciar la generacion de la escena narrativa
+-> Leer la entrada original y la escena generada
+-> Reintentar la generacion si falla
+
+En esta fase:
+
+- la entrada escrita por el usuario se conserva intacta;
+- la narrativa se guarda en una entidad separada;
+- la historia del dia muestra las escenas generadas de cada entrada en orden cronologico;
+- no se combinan varias escenas en una nueva llamada a IA;
+- el usuario puede reintentar la generacion sin perder la entrada original.
+
+---
+
+## 4. Inicio de sesion
 
 Inicio de sesion
 -> Comprobacion del onboarding
@@ -53,7 +111,7 @@ Inicio de sesion
 
 ---
 
-## 4. Inicio
+## 5. Inicio
 
 El inicio muestra:
 
@@ -68,7 +126,7 @@ El inicio muestra:
 
 ---
 
-## 5. Crear una entrada
+## 6. Crear una entrada
 
 Inicio
 -> Nueva entrada
@@ -90,7 +148,7 @@ Al guardar:
 
 ---
 
-## 6. Varias entradas en un mismo dia
+## 7. Varias entradas en un mismo dia
 
 El usuario puede escribir varias veces durante el dia.
 
@@ -106,7 +164,7 @@ No se regenera ni se modifica el contenido ya creado.
 
 ---
 
-## 7. Error durante la generacion
+## 8. Error durante la generacion
 
 Si la entrada se guarda pero falla la narracion:
 
@@ -127,7 +185,7 @@ Si ambos procesos estan pendientes o fallidos, la narracion tiene prioridad.
 
 ---
 
-## 8. Leer la historia del dia
+## 9. Leer la historia del dia
 
 Inicio o biblioteca
 -> Seleccionar dia
@@ -147,7 +205,7 @@ La entrada original permanece privada y separada del contenido compartible.
 
 ---
 
-## 9. Arrancar una pagina
+## 10. Arrancar una pagina
 
 Abrir escena
 -> Arrancar pagina
@@ -168,7 +226,7 @@ La fecha deja de aparecer como dia escrito.
 
 ---
 
-## 10. Biblioteca
+## 11. Biblioteca
 
 Biblioteca
 -> Seleccionar año
@@ -190,7 +248,7 @@ Las historias del dia se ordenan cronologicamente.
 
 ---
 
-## 11. Recap mensual
+## 12. Recap mensual
 
 Al finalizar un mes:
 
@@ -208,7 +266,7 @@ El usuario puede:
 
 ---
 
-## 12. Cambio de año
+## 13. Cambio de año
 
 Al comenzar un nuevo año:
 
@@ -226,7 +284,7 @@ Los libros anteriores permanecen disponibles en la biblioteca.
 
 ---
 
-## 13. Recap anual gratuito
+## 14. Recap anual gratuito
 
 Biblioteca o aviso de año nuevo
 -> Abrir recap anual
@@ -238,7 +296,7 @@ La version gratuita se genera bajo demanda.
 
 ---
 
-## 14. Historia anual Premium
+## 15. Historia anual Premium
 
 Biblioteca
 -> Seleccionar libro
@@ -254,7 +312,7 @@ Si existe Premium, la biblioteca la muestra como version principal.
 
 ---
 
-## 15. Compartir
+## 16. Compartir
 
 Abrir escena, historia del dia o recap
 -> Compartir
@@ -274,7 +332,7 @@ El snapshot nunca incluye la entrada original.
 
 ---
 
-## 16. Cambiar avatar
+## 17. Cambiar avatar
 
 Perfil
 -> Personaje actual
@@ -293,7 +351,7 @@ Cambiar el avatar:
 
 ---
 
-## 17. Reiniciar memoria narrativa
+## 18. Reiniciar memoria narrativa
 
 Ajustes
 -> Borrar memoria
@@ -313,7 +371,7 @@ El reinicio:
 
 ---
 
-## 18. Cerrar sesion
+## 19. Cerrar sesion
 
 Perfil o ajustes
 -> Cerrar sesion
