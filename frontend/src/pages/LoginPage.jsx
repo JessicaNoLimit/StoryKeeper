@@ -42,7 +42,7 @@ export function LoginPage() {
 
       const redirectTo = location.state?.from?.pathname?.startsWith('/app')
         ? location.state.from.pathname
-        : '/app/profile';
+        : '/app/journal';
       navigate(redirectTo, { replace: true });
     } catch (error) {
       setSubmitError(
@@ -66,7 +66,7 @@ export function LoginPage() {
   }
 
   if (isAuthenticated) {
-    return <Navigate to="/app/profile" replace />;
+    return <Navigate to="/app/journal" replace />;
   }
 
   return (

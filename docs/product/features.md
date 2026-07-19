@@ -47,6 +47,10 @@ Cada elemento indica una referencia de version cuando aplica.
 
 - [x] Perfil basico [MVP]
 - [x] Editar perfil [MVP]
+- [x] Perfil completo del protagonista [MVP]
+- [x] Avatar visual del protagonista [MVP]
+- [x] Datos personales del perfil [MVP]
+- [x] Preferencias basicas [MVP]
 - [ ] Configurar personaje anual [MVP]
 - [ ] Personalizar avatar [MVP]
 - [ ] Reiniciar memoria narrativa [MVP]
@@ -63,18 +67,21 @@ Cada elemento indica una referencia de version cuando aplica.
 
 # Diario
 
-- [ ] Crear entrada [MVP]
-- [ ] Eliminar entrada [MVP]
-- [ ] Seleccion de emociones [MVP]
-- [ ] Intensidad emocional [MVP]
-- [ ] Historial cronologico [MVP]
-- [ ] Escenas privadas [MVP]
+- [x] Crear entrada [MVP]
+- [x] Consultar entrada [MVP]
+- [x] Editar entrada [MVP]
+- [x] Eliminar entrada [MVP]
+- [x] Biblioteca cronologica [MVP]
+- [x] Calendario de actividad [MVP]
+- [x] Historia del dia [MVP]
+- [x] Entradas privadas en la fase 3 [MVP]
 
 ---
 
 # Narrativa
 
-- [ ] Generacion automatica de escenas [MVP]
+- [x] Generacion automatica de escenas [MVP]
+- [x] Separacion entre diario original y escena narrativa [MVP]
 - [ ] Continuidad narrativa [MVP]
 - [ ] Metaforas [MVP]
 - [ ] Personajes persistentes [MVP]

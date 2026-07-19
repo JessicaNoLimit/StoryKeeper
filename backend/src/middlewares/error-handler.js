@@ -1,6 +1,7 @@
 export function errorHandler(error, _req, res, _next) {
   const isValidationError =
     error.name === 'ZodError' || error.code === 'VALIDATION_ERROR';
+  const exposeDetails = process.env.NODE_ENV !== 'production';
   const status = isValidationError
     ? 422
     : error.statusCode || error.status || 500;
@@ -18,7 +19,7 @@ export function errorHandler(error, _req, res, _next) {
     error: {
       code,
       message,
-      details: null,
+      details: exposeDetails ? (error.details ?? null) : null,
     },
   });
 }

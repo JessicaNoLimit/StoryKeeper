@@ -8,6 +8,7 @@ export function FormCheckbox({ id, label, error, ...props }) {
         <input
           id={id}
           type="checkbox"
+          aria-invalid={Boolean(error)}
           className="mt-1 h-4 w-4 rounded border-slate-600 bg-slate-950 text-amber-400 focus:ring-amber-400/20"
           {...props}
         />

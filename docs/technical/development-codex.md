@@ -6,6 +6,178 @@ Registro tecnico compacto de los cambios documentales relevantes.
 
 ---
 
+## 2026-07-18
+
+### Objetivo
+
+Implementar la fase 4 de StoryKeeper con IA narrativa, separando el diario original de la escena generada y permitiendo reintentos seguros.
+
+### Archivos modificados
+
+- backend/.env.example
+- backend/src/config/env.js
+- backend/src/controllers/journal.controller.js
+- backend/src/controllers/narrative.controller.js
+- backend/src/prompts/narrative.js
+- backend/src/providers/ai/local-narrative-provider.js
+- backend/src/providers/ai/narrative-provider.js
+- backend/src/providers/ai/openai-compatible-narrative-provider.js
+- backend/src/routes/index.js
+- backend/src/routes/journal.routes.js
+- backend/src/schemas/journal.schema.js
+- backend/src/schemas/narrative.schema.js
+- backend/src/services/narrative.service.js
+- backend/tests/narrative.test.js
+- database/migrations/0004_narrative_scenes.sql
+- docs/product/decisions.md
+- docs/product/features.md
+- docs/product/product-rules.md
+- docs/product/user-flow.md
+- docs/technical/api.md
+- docs/technical/database.md
+- frontend/src/components/journal/JournalNarrativeCard.jsx
+- frontend/src/features/journal/useJournalGenerateNarrativeMutation.js
+- frontend/src/features/journal/useJournalNarrativeQuery.js
+- frontend/src/pages/journal/JournalDayPage.jsx
+- frontend/src/pages/journal/JournalEntryPage.jsx
+- frontend/src/pages/journal/JournalNewEntryPage.jsx
+- frontend/src/services/httpClient.js
+
+### Correcciones aplicadas
+
+- Se creo `narrative_scenes` como tabla separada para guardar la escena generada sin sobrescribir `journal_entries`.
+- Se implemento una abstraccion de proveedor narrativo con adaptadores local y OpenAI-compatible.
+- Se añadieron endpoints para consultar y regenerar la escena asociada a una entrada.
+- Se integro la narrativa en la vista de entrada y en la historia del dia sin perder el acceso al diario original.
+- Se incorporo un flujo de reintento seguro para escenas pendientes o fallidas.
+- Se amplió la respuesta de creacion de entradas para informar del estado narrativo cuando aplica.
+
+### Decisiones documentadas
+
+- El diario original y la narrativa generada son entidades separadas.
+- Solo puede existir una escena narrativa activa por entrada en esta fase.
+- La generacion narrativa se inicia tras guardar la entrada y nunca sobrescribe el texto original.
+- La historia del dia presenta escenas generadas en orden cronologico, sin una nueva llamada de IA.
+
+### Pruebas realizadas
+
+- `npm.cmd run format`
+- `npm.cmd run lint --prefix frontend`
+- `npm.cmd run lint --prefix backend`
+- `npm.cmd test --prefix backend`
+- `npm.cmd run build`
+
+### Resultado
+
+- Validacion completada.
+- El lint de frontend y backend paso sin errores.
+- Los tests backend pasaron con los proveedores de IA mockeados.
+- El build completo termino correctamente.
+- Vite emitio un aviso de tamanio de chunk en frontend, sin bloquear la compilacion.
+
+### Limitaciones
+
+- Aun no se ha verificado el comportamiento contra un proyecto Supabase real.
+
+### Trabajo pendiente
+
+- Verificar en un proyecto Supabase real la migracion `0004_narrative_scenes.sql`.
+- Configurar manualmente el proveedor narrativo si se quiere usar uno distinto del adaptador local.
+
+---
+
+## 2026-07-18
+
+### Objetivo
+
+Implementar la fase 3 de StoryKeeper con diario CRUD, biblioteca, calendario y Historia del dia sin IA.
+
+### Archivos modificados
+
+- backend/src/controllers/journal.controller.js
+- backend/src/controllers/profile.controller.js
+- backend/src/routes/index.js
+- backend/src/routes/journal.routes.js
+- backend/src/schemas/journal.schema.js
+- backend/src/services/journal.service.js
+- backend/src/middlewares/error-handler.js
+- backend/src/utils/date.js
+- backend/tests/journal.test.js
+- database/migrations/0003_journal_entries.sql
+- docs/product/decisions.md
+- docs/product/features.md
+- docs/product/product-rules.md
+- docs/product/user-flow.md
+- docs/technical/api.md
+- docs/technical/database.md
+- docs/technical/development-codex.md
+- frontend/src/components/journal/JournalConfirmDialog.jsx
+- frontend/src/components/journal/JournalEmptyState.jsx
+- frontend/src/components/journal/JournalEntryCard.jsx
+- frontend/src/components/journal/JournalEntryFields.jsx
+- frontend/src/components/journal/JournalSection.jsx
+- frontend/src/contexts/AuthContext.jsx
+- frontend/src/features/journal/useDailyStoryQuery.js
+- frontend/src/features/journal/useJournalCalendarDaysQuery.js
+- frontend/src/features/journal/useJournalCreateEntryMutation.js
+- frontend/src/features/journal/useJournalDeleteEntryMutation.js
+- frontend/src/features/journal/useJournalEntriesQuery.js
+- frontend/src/features/journal/useJournalEntryQuery.js
+- frontend/src/features/journal/useJournalUpdateEntryMutation.js
+- frontend/src/layouts/AppLayout.jsx
+- frontend/src/pages/LoginPage.jsx
+- frontend/src/pages/RegisterPage.jsx
+- frontend/src/pages/ResetPasswordPage.jsx
+- frontend/src/pages/ForgotPasswordPage.jsx
+- frontend/src/pages/journal/JournalCalendarPage.jsx
+- frontend/src/pages/journal/JournalDayPage.jsx
+- frontend/src/pages/journal/JournalEntryPage.jsx
+- frontend/src/pages/journal/JournalLibraryPage.jsx
+- frontend/src/pages/journal/JournalNewEntryPage.jsx
+- frontend/src/routes/AppRouter.jsx
+- frontend/src/routes/PublicRoute.jsx
+- frontend/src/services/httpClient.js
+- frontend/src/utils/journal-dates.js
+
+### Correcciones aplicadas
+
+- Se creo la tabla `journal_entries` para almacenar las entradas privadas de la fase 3.
+- Se implemento el CRUD de entradas con autenticacion, validacion Zod y control de propiedad por usuario.
+- Se añadio la consulta de `Historia del dia` como agrupacion cronologica sin IA.
+- Se creo la vista de biblioteca con paginacion y agrupacion por dia.
+- Se creo la vista de calendario con navegacion mensual y dias con actividad.
+- Se integro la navegacion protegida del diario como area principal de la aplicacion.
+- Se normalizaron las marcas temporales devueltas por la base de datos antes de validar la respuesta del alta de entradas.
+- Se expusieron detalles de validacion Zod en desarrollo sin enviarlos en produccion.
+- Se actualizaron la documentacion funcional, tecnica y de decisiones para la fase 3.
+
+### Decisiones documentadas
+
+- La fase 3 usa CRUD puro y no IA.
+- `journal_entries` es la tabla de esta fase.
+- La historia del dia no genera narracion adicional.
+- Las entradas del diario pueden editarse mientras permanezcan en el diario.
+
+### Pruebas realizadas
+
+- Pendiente de ejecutar `npm.cmd run format`
+- Pendiente de ejecutar `npm.cmd run lint`
+- Pendiente de ejecutar `npm.cmd test --prefix backend`
+- Pendiente de ejecutar `npm.cmd run build`
+
+### Resultado
+
+- Diario funcional preparado para pruebas.
+
+### Limitaciones
+
+- No se valido todavia contra un proyecto Supabase real en esta sesion.
+
+### Trabajo pendiente
+
+- Ejecutar formateo, lint, tests y build.
+- Aplicar la migracion `0003_journal_entries.sql` en Supabase.
+
 ## 2026-07-17
 
 ### Objetivo
@@ -323,3 +495,42 @@ Preparar la base tecnica inicial del proyecto con frontend, backend y herramient
 - Implementar funcionalidades de producto en fases posteriores.
 - Conectar Supabase y autenticacion cuando la fase lo requiera.
 - Integrar proveedores de IA cuando exista trabajo funcional de narracion e ilustracion.
+## 2026-07-19
+
+### Objetivo
+
+Ajustar la fase 4 para que la generacion narrativa use Groq de forma real sin perder el proveedor local explicito para tests.
+
+### Archivos modificados
+
+- README.md
+- backend/.env.example
+- backend/src/providers/ai/groq-narrative-provider.js
+- backend/src/providers/ai/narrative-provider.js
+- backend/src/providers/ai/openai-compatible-narrative-provider.js
+- backend/tests/narrative.test.js
+- docs/technical/architecture.md
+
+### Correcciones aplicadas
+
+- Se cambio el proveedor por defecto a Groq y se elimino el fallback silencioso a local.
+- Se anadio un proveedor Groq real sobre la API OpenAI-compatible de Groq.
+- Se mantuvo el proveedor local solo como opcion explicita.
+- Se reforzo el parseo de respuestas estructuradas.
+- Se anadieron logs seguros de proveedor y modelo en desarrollo.
+- Se verifico que el prompt central sigue reutilizandose y que el proveedor recibe los mensajes construidos.
+
+### Pruebas realizadas
+
+- `npm.cmd run lint --prefix backend`
+- `npm.cmd test --prefix backend`
+- `npm.cmd run build --prefix backend`
+
+### Limitaciones
+
+- No se ha hecho una llamada real a Groq desde los tests.
+- `backend/.env` real no se ha modificado.
+
+### Trabajo pendiente
+
+- Hacer una prueba manual con una entrada nueva usando `NARRATIVE_PROVIDER=groq`.

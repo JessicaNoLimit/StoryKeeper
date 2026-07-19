@@ -54,7 +54,7 @@ export function ForgotPasswordPage() {
   }
 
   if (isAuthenticated) {
-    return <Navigate to="/app/profile" replace />;
+    return <Navigate to="/app/journal" replace />;
   }
 
   return (

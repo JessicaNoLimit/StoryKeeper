@@ -21,9 +21,7 @@ function getProfileSnapshot(data) {
   }
 
   return {
-    id: data.id,
-    display_name: data.display_name,
-    email: data.email,
+    ...data,
     email_verified: Boolean(data.email_verified),
     onboarding_completed: Boolean(data.onboarding_completed),
   };
@@ -31,6 +29,7 @@ function getProfileSnapshot(data) {
 
 function clearPrivateQueries() {
   queryClient.removeQueries({ queryKey: ['profile'] });
+  queryClient.removeQueries({ queryKey: ['journal'] });
 }
 
 export function AuthProvider({ children }) {
@@ -204,7 +203,7 @@ export function AuthProvider({ children }) {
     await supabase.auth.signOut();
     clearStoredSession();
     await applySession(null);
-    queryClient.removeQueries({ queryKey: ['profile'] });
+    clearPrivateQueries();
   }
 
   async function requestPasswordReset(email) {
@@ -265,7 +264,27 @@ export function AuthProvider({ children }) {
   }
 
   async function saveDisplayName(displayName) {
-    const data = await updateProfileRequest(displayName);
+    const currentProfile = profile || (await refreshProfile()) || {};
+    if (!currentProfile.id) {
+      throw new Error('No hemos podido cargar tu perfil.');
+    }
+
+    const {
+      id: _id,
+      email: _email,
+      email_verified: _emailVerified,
+      onboarding_completed: _onboardingCompleted,
+      ...editableProfile
+    } = currentProfile;
+
+    return saveProfile({
+      ...editableProfile,
+      display_name: displayName,
+    });
+  }
+
+  async function saveProfile(profileData) {
+    const data = await updateProfileRequest(profileData);
     const snapshot = getProfileSnapshot(data);
     setProfile(snapshot);
     queryClient.setQueryData(['profile'], data);
@@ -285,6 +304,7 @@ export function AuthProvider({ children }) {
     requestPasswordReset,
     updatePassword,
     refreshProfile,
+    saveProfile,
     saveDisplayName,
   };
 

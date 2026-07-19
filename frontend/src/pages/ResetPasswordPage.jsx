@@ -67,7 +67,7 @@ export function ResetPasswordPage() {
       setSuccessMessage('Tu contraseña se ha actualizado.');
 
       if (isAuthenticated) {
-        navigate('/app/profile', { replace: true });
+        navigate('/app/journal', { replace: true });
       } else {
         navigate('/login', { replace: true });
       }

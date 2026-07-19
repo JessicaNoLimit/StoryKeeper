@@ -489,6 +489,93 @@ Evitar parpadeos de UI y accesos indebidos mientras se valida la sesion.
 - La app espera el estado real de autenticacion antes de renderizar zonas privadas.
 - Los usuarios autenticados saltan a la zona privada cuando corresponde.
 - Los usuarios sin sesion vuelven a login.
+
+---
+
+## 2026-07-17
+
+### El perfil completo del protagonista se concentra en `profiles`.
+
+#### Motivo
+
+La fase 2 necesita una unica fuente de verdad clara para la identidad, la apariencia y las preferencias basicas del protagonista.
+
+Duplicar esos datos entre Supabase Auth y varias tablas habria complicado la edicion y la sincronizacion.
+
+#### Consecuencias
+
+- `GET /profile` devuelve el perfil completo del protagonista.
+- `PATCH /profile` actualiza identidad, avatar y preferencias basicas en una sola operacion.
+- El avatar visual se deriva de los datos almacenados, sin IA ni subida de archivos.
+- Supabase Auth sigue aportando el correo y el estado de verificacion.
+
+---
+
+## 2026-07-18
+
+### La fase 3 del diario se implementa con CRUD puro.
+
+#### Motivo
+
+La funcionalidad principal del producto debe estar disponible sin depender de IA.
+
+#### Consecuencias
+
+- Las entradas se guardan, consultan, editan y eliminan como contenido privado.
+- La historia del dia es una agrupacion cronologica sin narracion adicional.
+- La implementacion de esta fase no usa IA.
+
+---
+
+## 2026-07-18
+
+### `journal_entries` es la tabla de esta fase para el diario.
+
+#### Motivo
+
+Separar el diario CRUD de las entidades narrativas futuras evita mezclar dos modelos con reglas distintas.
+
+#### Consecuencias
+
+- La API de fase 3 usa `/entries` y `/daily-stories`.
+- Las reglas narrativas posteriores pueden seguir usando sus propias tablas sin contradicciones.
+
+---
+
+## 2026-07-18
+
+### Las entradas del diario pueden editarse mientras pertenecen al diario de fase 3.
+
+#### Motivo
+
+La persona usuaria necesita corregir o completar sus entradas antes de que existan transformaciones narrativas posteriores.
+
+#### Consecuencias
+
+- La edición modifica el contenido privado de la entrada actual.
+- La historia del dia y la biblioteca reflejan el cambio tras invalidar sus consultas.
+
+---
+
+## 2026-07-18
+
+### La narrativa de fase 4 se guarda en `narrative_scenes` sin sobrescribir el diario.
+
+#### Motivo
+
+La entrada original debe conservarse exactamente como la escribio el usuario.
+
+Separar el diario de la escena narrativa permite reintentos seguros, evita duplicar significado y mantiene claro que la historia generada es una vista derivada.
+
+#### Consecuencias
+
+- `journal_entries` sigue almacenando el texto original.
+- `narrative_scenes` guarda la escena generada con `generation_status`.
+- Una entrada solo puede tener una escena narrativa activa en esta fase.
+- La generacion narrativa puede reintentarse sin tocar el texto original.
+
+---
+
 # Regla final
 
 Si una decisiÃ³n cambia el comportamiento del producto, deberÃ¡ registrarse en este documento antes de implementarse.
